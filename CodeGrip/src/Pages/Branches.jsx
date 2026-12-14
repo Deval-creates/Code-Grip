@@ -18,7 +18,7 @@ export default function Branches() {
     <div className="w-full bg-white min-h-screen">
       
       {/* ================= HERO SECTION ================= */}
-      <section className="relative w-full h-[200px] md:h-[250px] flex items-center bg-gray-50 overflow-hidden border-b border-gray-100">
+      <section className="relative w-full h-50 md:h-62.5 flex items-center bg-gray-50 overflow-hidden border-b border-gray-100">
         {/* Background Image with Low Opacity */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-300"
