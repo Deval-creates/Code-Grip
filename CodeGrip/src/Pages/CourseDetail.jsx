@@ -30,22 +30,22 @@ export default function CourseDetail() {
       <section className="relative w-full h-50 md:h-62.5 flex items-center bg-gray-50 overflow-hidden border-b border-gray-200">
         {/* Background Image with Opacity */}
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-300"
           style={{ backgroundImage: "url('/world.jpg')" }}
         ></div>
         
-        <div className="absolute inset-0 bg-white/40"></div>
+        
 
         {/* Hero Content */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-xs md:text-sm font-bold tracking-widest text-gray-500 mb-2 uppercase">
+          <div className="flex items-center gap-2 text-xs md:text-sm font-bold tracking-widest text-white mb-2 uppercase">
             <Link to="/" className="hover:text-gray-900 transition">HOME</Link>
             <span className="text-[#5cb85c] text-lg leading-none">»</span>
             {/* Dynamic Title in Breadcrumb */}
-            <span className="text-gray-900">{course.title.replace(' Details', '')}</span>
+            <span className="text-white">{course.title.replace(' Details', '')}</span>
           </div>
           {/* Dynamic Title */}
-          <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
             {course.title}
           </h1>
         </div>

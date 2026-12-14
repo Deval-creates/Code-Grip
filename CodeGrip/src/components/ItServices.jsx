@@ -53,7 +53,7 @@ export default function ItServices() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-xs md:text-sm font-bold tracking-widest text-white mb-3 uppercase">
             <span>HOME</span>
-            <span className="text-yellow-400 text-lg leading-none">»</span>
+            <span className="text-[#5cb85c] text-lg leading-none">»</span>
             <span className="text-white">IT SERVICES</span>
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">

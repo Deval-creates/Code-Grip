@@ -11,7 +11,7 @@ export const SyllabusCard = ({ title, topics }) => {
         {topics.map((topic, index) => (
           <div key={index} className="flex items-end w-full">
             {/* Topic Name */}
-            <span className="text-sm md:text-base text-gray-600 bg-white pr-2 shrink-0">
+            <span className="text-sm md:text-base text-gray-600 bg-white pr-2">
               {topic.name}
             </span>
             
