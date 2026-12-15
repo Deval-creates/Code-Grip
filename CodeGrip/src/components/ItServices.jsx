@@ -1,6 +1,7 @@
 import React from "react";
 import { FiMonitor, FiGlobe, FiSmartphone, FiSpeaker, FiPenTool, FiServer } from "react-icons/fi";
 import {AboutUs} from "../components/AboutUs"; 
+import {Link} from "react-router-dom";
 
 export default function ItServices() {
   const services = [
@@ -96,7 +97,9 @@ export default function ItServices() {
       {/* CTA BUTTON SECTION */}
       <section className="pb-20 flex justify-center">
         <button className="bg-[#f97316] hover:bg-[#ea580c] text-white font-medium text-sm md:text-base tracking-wider px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-          CONTACT US NOW
+          <Link to="/contact">
+            CONTACT US NOW
+          </Link>
         </button>
       </section>
 

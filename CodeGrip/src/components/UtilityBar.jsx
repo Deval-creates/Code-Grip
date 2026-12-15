@@ -38,16 +38,24 @@ export const UtilityBar = () => {
                 {/* Social Icons */}
                 <div className="flex items-center gap-4 mt-2 md:mt-0">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-300 hover:bg-blue-600 hover:text-white hover:cursor-pointer transition-all duration-300 hover:scale-110">
-                        <FaFacebook />
+                        <a href="https://www.facebook.com/people/Codegrip/100063570296628/#" target="_blank">
+                            <FaFacebook />
+                        </a>
                     </span>
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-600 hover:text-white hover:cursor-pointer transition-all duration-300 hover:scale-110">
-                        <FaXTwitter />
+                        <a href="https://x.com/codegrip1" target="_blank">
+                            <FaXTwitter />
+                        </a>
                     </span>
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-300 hover:bg-blue-700 hover:text-white hover:cursor-pointer transition-all duration-300 hover:scale-110">
-                        <FaLinkedin />
+                        <a href="https://www.linkedin.com/company/codegriplko/home/" target="_blank">
+                            <FaLinkedin />
+                        </a>
                     </span>
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-slate-300 hover:bg-red-600 hover:text-white hover:cursor-pointer transition-all duration-300 hover:scale-110">
-                        <FaInstagram />
+                        <a href="https://www.instagram.com/codegrip_2015/" target="_blank">
+                            <FaInstagram />
+                        </a>
                     </span>
                 </div>
             </div>

@@ -1,12 +1,14 @@
 import { useState, useEffect, useRef } from "react";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { HiMenu } from "react-icons/hi";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [openMobileDropdown, setOpenMobileDropdown] = useState(null); // 'courses' | 'branches' | null
+    const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
     const navRef = useRef(null);
+    const location = useLocation();
+    const pathname = location.pathname;
 
     const coursesList = [
         { name: "Java", path: "/course/java" },
@@ -38,6 +40,12 @@ export const Navbar = () => {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    // Route change hone par mobile menu band ho jaye
+    useEffect(() => {
+        setIsOpen(false);
+        setOpenMobileDropdown(null);
+    }, [pathname]);
+
     const toggleMobileDropdown = (menu) => {
         setOpenMobileDropdown((prev) => (prev === menu ? null : menu));
     };
@@ -47,12 +55,31 @@ export const Navbar = () => {
         setOpenMobileDropdown(null);
     };
 
-    const underlineEffect = "absolute bottom-0 left-0 w-full h-[2px] bg-green-500 origin-center scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out";
+    // Active check function
+    const isLinkActive = (path) => {
+        if (path === "/") return pathname === "/";
+        return pathname.startsWith(path);
+    };
+
+    // Underline class generator
+    const getUnderlineClass = (active) =>
+        `absolute bottom-0 left-0 w-full h-[2px] bg-green-500 origin-center transition-transform duration-300 ease-out ${
+            active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+        }`;
+
+    // Mobile link class generator
+    const getMobileLinkClass = (active) =>
+        `font-medium w-full text-center py-1.5 border-b border-gray-50 transition-colors ${
+            active ? "text-green-500 font-bold" : "text-gray-600 hover:text-green-500"
+        }`;
+
+    const isCoursesActive = pathname.startsWith("/course");
+    const isBranchesActive = pathname.startsWith("/branches");
 
     return (
         <nav ref={navRef} className="flex items-center justify-between px-6 py-2 bg-white shadow-sm sticky top-0 z-50">
             {/* Logo */}
-            <div className="flex items-center">
+            <div className="flex items-center transition-all duration-300 transform hover:scale-115">
                 <Link to="/" onClick={closeMobileMenu}>
                     <img src="/cg-55.png" alt="code grip logo" className="h-12 w-auto" />
                 </Link>
@@ -61,23 +88,37 @@ export const Navbar = () => {
             {/* Desktop nav links */}
             <div className="hidden lg:flex items-center gap-6 lg:gap-8 text-gray-600 font-medium text-sm">
                 
-                <Link to="/" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     Home
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/"))}></span>
                 </Link>
                 
-                <Link to="/itservices" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/itservices" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/itservices") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     IT Services
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/itservices"))}></span>
                 </Link>
 
                 {/* Training Courses Dropdown (Desktop Hover) */}
                 <div className="relative group cursor-pointer">
-                    <div className="flex items-center hover:text-green-500 transition-colors py-2 gap-1">
+                    <div 
+                        className={`flex items-center transition-colors py-2 gap-1 ${
+                            isCoursesActive ? "text-green-500" : "hover:text-green-500"
+                        }`}
+                    >
                         <span>Training Courses</span>
                         <IoMdArrowDropdown className="transition-transform duration-300 group-hover:rotate-180" />
                     </div>
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isCoursesActive)}></span>
 
                     <div className="absolute top-full left-0 mt-1 w-56 bg-white shadow-xl rounded-b-md border-t-2 border-green-500 transition-all duration-300 overflow-hidden z-50 opacity-0 invisible max-h-0 group-hover:opacity-100 group-hover:visible group-hover:max-h-125">
                         <ul className="py-2 flex flex-col">
@@ -85,7 +126,11 @@ export const Navbar = () => {
                                 <Link 
                                     key={course.name}
                                     to={course.path} 
-                                    className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-green-500 transition-colors"
+                                    className={`px-4 py-2 text-sm transition-colors ${
+                                        pathname === course.path 
+                                            ? "text-green-500 bg-gray-50 font-semibold" 
+                                            : "text-gray-600 hover:bg-gray-50 hover:text-green-500"
+                                    }`}
                                 >
                                     {course.name}
                                 </Link>
@@ -96,11 +141,15 @@ export const Navbar = () => {
 
                 {/* Branches Dropdown (Desktop Hover) */}
                 <div className="relative group cursor-pointer">
-                    <div className="flex items-center hover:text-green-500 transition-colors py-2 gap-1">
+                    <div 
+                        className={`flex items-center transition-colors py-2 gap-1 ${
+                            isBranchesActive ? "text-green-500" : "hover:text-green-500"
+                        }`}
+                    >
                         <span>Branches</span>
                         <IoMdArrowDropdown className="transition-transform duration-300 group-hover:rotate-180" />
                     </div>
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isBranchesActive)}></span>
 
                     <div className="absolute top-full left-0 mt-1 w-40 bg-white shadow-xl rounded-b-md border-t-2 border-green-500 transition-all duration-300 overflow-hidden z-50 opacity-0 invisible max-h-0 group-hover:opacity-100 group-hover:visible group-hover:max-h-50">
                         <ul className="py-2 flex flex-col">
@@ -108,7 +157,11 @@ export const Navbar = () => {
                                 <Link 
                                     key={branch.name}
                                     to={branch.path} 
-                                    className="px-6 py-2 text-sm text-gray-600 hover:bg-gray-50 hover:text-green-500 transition-colors"
+                                    className={`px-6 py-2 text-sm transition-colors ${
+                                        pathname === branch.path 
+                                            ? "text-green-500 bg-gray-50 font-semibold" 
+                                            : "text-gray-600 hover:bg-gray-50 hover:text-green-500"
+                                    }`}
                                 >
                                     {branch.name}
                                 </Link>
@@ -117,32 +170,59 @@ export const Navbar = () => {
                     </div>
                 </div>
 
-                <Link to="/faculty" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/faculty" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/faculty") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     Faculty
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/faculty"))}></span>
                 </Link>
                 
-                <Link to="/gallery" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/gallery" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/gallery") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     Gallery
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/gallery"))}></span>
                 </Link>
                 
-                <Link to="/career" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/career" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/career") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     Career
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/career"))}></span>
                 </Link>
                 
-                <Link to="/contact" className="relative group hover:text-green-500 transition-colors py-2">
+                <Link 
+                    to="/contact" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/contact") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
                     Contact
-                    <span className={underlineEffect}></span>
+                    <span className={getUnderlineClass(isLinkActive("/contact"))}></span>
                 </Link>
             </div>
 
             {/* Desktop Button */}
             <div>
-                <button className="hidden lg:block rounded-full bg-[#7c3aed] text-white text-sm font-sans font-semibold px-6 py-2 hover:cursor-pointer hover:bg-[#6d28d9] transition-colors">
+                <Link 
+                    to="/enroll"
+                    className={`hidden lg:block rounded-full text-white text-sm font-sans font-semibold px-6 py-2 transition-colors ${
+                        isLinkActive("/enroll") 
+                            ? "bg-green-500" 
+                            : "bg-[#7c3aed] hover:bg-[#6d28d9]"
+                    }`}
+                >
                     ENROLL NOW
-                </button>
+                </Link>
             </div>
 
             {/* Mobile Hamburger */}
@@ -162,11 +242,11 @@ export const Navbar = () => {
                     isOpen ? "opacity-100 scale-100 visible" : "opacity-0 scale-95 invisible"
                 }`}
             >
-                <Link to="/" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5 border-b border-gray-50">
+                <Link to="/" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/"))}>
                     Home
                 </Link>
 
-                <Link to="/itservices" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5 border-b border-gray-50">
+                <Link to="/itservices" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/itservices"))}>
                     IT Services
                 </Link>
 
@@ -174,12 +254,14 @@ export const Navbar = () => {
                 <div className="w-full border-b border-gray-50">
                     <button 
                         onClick={() => toggleMobileDropdown("courses")}
-                        className="flex items-center justify-between w-full text-gray-600 hover:text-green-500 font-medium py-1.5 px-1"
+                        className={`flex items-center justify-between w-full font-medium py-1.5 px-1 ${
+                            isCoursesActive ? "text-green-500 font-bold" : "text-gray-600 hover:text-green-500"
+                        }`}
                     >
                         <span className="mx-auto pl-4">Training Courses</span>
                         <IoMdArrowDropdown 
                             className={`text-lg transition-transform duration-300 ${
-                                openMobileDropdown === "courses" ? "rotate-180 text-green-500" : ""
+                                openMobileDropdown === "courses" || isCoursesActive ? "rotate-180 text-green-500" : ""
                             }`} 
                         />
                     </button>
@@ -195,7 +277,11 @@ export const Navbar = () => {
                                 key={course.name}
                                 to={course.path}
                                 onClick={closeMobileMenu}
-                                className="block px-4 py-1.5 text-xs text-gray-600 hover:text-green-600 hover:bg-gray-100 transition-colors text-center"
+                                className={`block px-4 py-1.5 text-xs transition-colors text-center ${
+                                    pathname === course.path
+                                        ? "text-green-600 font-bold bg-gray-100"
+                                        : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
+                                }`}
                             >
                                 {course.name}
                             </Link>
@@ -207,12 +293,14 @@ export const Navbar = () => {
                 <div className="w-full border-b border-gray-50">
                     <button 
                         onClick={() => toggleMobileDropdown("branches")}
-                        className="flex items-center justify-between w-full text-gray-600 hover:text-green-500 font-medium py-1.5 px-1"
+                        className={`flex items-center justify-between w-full font-medium py-1.5 px-1 ${
+                            isBranchesActive ? "text-green-500 font-bold" : "text-gray-600 hover:text-green-500"
+                        }`}
                     >
                         <span className="mx-auto pl-4">Branches</span>
                         <IoMdArrowDropdown 
                             className={`text-lg transition-transform duration-300 ${
-                                openMobileDropdown === "branches" ? "rotate-180 text-green-500" : ""
+                                openMobileDropdown === "branches" || isBranchesActive ? "rotate-180 text-green-500" : ""
                             }`} 
                         />
                     </button>
@@ -228,7 +316,11 @@ export const Navbar = () => {
                                 key={branch.name}
                                 to={branch.path}
                                 onClick={closeMobileMenu}
-                                className="block px-4 py-1.5 text-xs text-gray-600 hover:text-green-600 hover:bg-gray-100 transition-colors text-center"
+                                className={`block px-4 py-1.5 text-xs transition-colors text-center ${
+                                    pathname === branch.path
+                                        ? "text-green-600 font-bold bg-gray-100"
+                                        : "text-gray-600 hover:text-green-600 hover:bg-gray-100"
+                                }`}
                             >
                                 {branch.name}
                             </Link>
@@ -236,26 +328,29 @@ export const Navbar = () => {
                     </div>
                 </div>
 
-                <Link to="/faculty" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5 border-b border-gray-50">
+                <Link to="/faculty" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/faculty"))}>
                     Faculty
                 </Link>
-                <Link to="/gallery" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5 border-b border-gray-50">
+                <Link to="/gallery" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/gallery"))}>
                     Gallery
                 </Link>
-                <Link to="/career" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5 border-b border-gray-50">
+                <Link to="/career" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/career"))}>
                     Career
                 </Link>
-                <Link to="/contact" onClick={closeMobileMenu} className="text-gray-600 hover:text-green-500 font-medium w-full text-center py-1.5">
+                <Link to="/contact" onClick={closeMobileMenu} className={getMobileLinkClass(isLinkActive("/contact"))}>
                     Contact
                 </Link>
 
                 <div className="mt-2 w-full flex justify-center pb-1">
-                    <button 
+                    <Link 
+                        to="/enroll"
                         onClick={closeMobileMenu}
-                        className="rounded-full bg-[#7c3aed] text-white text-sm font-semibold px-4 py-2 hover:cursor-pointer hover:bg-[#6d28d9] transition-colors w-full shadow-md"
+                        className={`rounded-full text-white text-sm font-semibold px-4 py-2 transition-colors w-full shadow-md text-center ${
+                            isLinkActive("/enroll") ? "bg-green-500" : "bg-[#7c3aed] hover:bg-[#6d28d9]"
+                        }`}
                     >
                         ENROLL NOW
-                    </button>
+                    </Link>
                 </div>
             </div>
         </nav>
