@@ -2,7 +2,7 @@ import { AboutUs } from "./AboutUs";
 import {
   FiMessageSquare,
   FiTool,
-  FiVolume2,
+  FiClock,
   FiTrendingUp,
   FiShare2,
   FiAward,
@@ -21,7 +21,7 @@ export default function Contact() {
       desc: "Experts are always available to answer the techinal queries related to any subject.",
     },
     {
-      icon: <FiVolume2 />,
+      icon: <FiClock />,
       title: "Batch Timming Queries",
       desc: "You are free to ask Batch Timming related Queries.",
     },
@@ -75,7 +75,7 @@ export default function Contact() {
               Select Your Queries & Write To Our Experts.
             </h2>
             <p className="text-gray-500 text-xs md:text-sm leading-relaxed mb-8 max-w-2xl">
-              At Here you can Ask any queries related to your topics that are defined below.Our expert are always feel happy to query answer such problems.Please write to us.
+              At Here you can Ask any queries related to your topics that are defined below.Our expert are always feel happy to query answer such problems. Please write to us.
             </p>
 
             {/* 2x3 Query Cards Grid */}
@@ -83,10 +83,10 @@ export default function Contact() {
               {queryTypes.map((item, index) => (
                 <div
                   key={index}
-                  className="group flex items-start gap-4 p-5 bg-white border border-gray-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.06)] rounded-sm cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-md"
+                  className="group flex items-start gap-4 p-5 bg-white border border-gray-100 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.06)] rounded-sm cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-md "
                 >
                   {/* Orange Icon */}
-                  <div className="text-[#f97316] text-2xl md:text-3xl shrink-0 mt-1 transition-transform duration-300 group-hover:scale-110">
+                  <div className="text-[#f97316] text-2xl md:text-3xl shrink-0 mt-1 transition-transform duration-300 group-hover:scale-110 group-hover:text-[#22c55e]">
                     {item.icon}
                   </div>
 

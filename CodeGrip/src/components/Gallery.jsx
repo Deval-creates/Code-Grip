@@ -3,21 +3,21 @@ import { AboutUs } from "./AboutUs";
 export default function Gallery() {
   // Yahan apni 15 gallery images ke path daal dena
   const galleryImages = [
-    "/gallery/pic1.jpg",
-    "/gallery/pic2.jpg",
-    "/gallery/pic3.jpg",
-    "/gallery/pic4.jpg",
-    "/gallery/pic5.jpg",
-    "/gallery/pic6.jpg",
-    "/gallery/pic7.jpg",
-    "/gallery/pic8.jpg",
-    "/gallery/pic9.jpg",
-    "/gallery/pic10.jpg",
-    "/gallery/pic11.jpg",
-    "/gallery/pic12.jpg",
-    "/gallery/pic13.jpg",
-    "/gallery/pic14.jpg",
-    "/gallery/pic15.jpg",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
+    "/cg-55.png",
   ];
 
   return (

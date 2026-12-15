@@ -3,14 +3,14 @@ import { AboutUs } from "./AboutUs";
 export default function Faculties() {
   // Yahan apni company logos ke path daal dena
   const companies = [
-    { name: "Accenture", logo: "/companies/accenture.png" },
-    { name: "Capgemini", logo: "/companies/capgemini.png" },
-    { name: "Cognizant", logo: "/companies/cognizant.png" },
-    { name: "Dell", logo: "/companies/dell.png" },
-    { name: "IBM", logo: "/companies/ibm.png" },
-    { name: "Infosys", logo: "/companies/infosys.png" },
-    { name: "Tech. Mahindra", logo: "/companies/techmahindra.png" },
-    { name: "Wipro", logo: "/companies/wipro.png" },
+    { name: "Accenture", logo: "/cg-55.png" },
+    { name: "Capgemini", logo: "/cg-55.png" },
+    { name: "Cognizant", logo: "/cg-55.png" },
+    { name: "Dell", logo: "/cg-55.png" },
+    { name: "IBM", logo: "/cg-55.png" },
+    { name: "Infosys", logo: "/cg-55.png" },
+    { name: "Tech. Mahindra", logo: "/cg-55.png" },
+    { name: "Wipro", logo: "/cg-55.png" },
   ];
 
   return (

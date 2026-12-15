@@ -5,39 +5,32 @@ import { FaXTwitter } from "react-icons/fa6";
 export const SocialSidebar = () => {
     const socialLinks = [
         {
-            id: 1,
-            name: "LinkedIn",
-            icon: <FaLinkedinIn />,
-            url: "https://linkedin.com",
-            bgColor: "bg-[#0077b5]",
-        },
-        {
             id: 2,
             name: "Facebook",
             icon: <FaFacebookF />,
-            url: "https://facebook.com",
+            url: "https://www.facebook.com/people/Codegrip/100063570296628/#",
             bgColor: "bg-[#1877f2]",
+        },
+        {
+            id: 1,
+            name: "LinkedIn",
+            icon: <FaLinkedinIn />,
+            url: "https://www.linkedin.com/company/codegriplko/home/",
+            bgColor: "bg-[#0077b5]",
         },
         {
             id: 3,
             name: "X (Twitter)",
             icon: <FaXTwitter />,
-            url: "https://x.com",
+            url: "https://x.com/codegrip1",
             bgColor: "bg-[#000000]",
         },
         {
             id: 4,
             name: "Instagram",
             icon: <FaInstagram />,
-            url: "https://instagram.com",
+            url: "https://www.instagram.com/codegrip_2015/",
             bgColor: "bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888]", 
-        },
-        {
-            id: 5,
-            name: "YouTube",
-            icon: <FaYoutube />,
-            url: "https://youtube.com",
-            bgColor: "bg-[#FF0000]",
         },
     ];
 

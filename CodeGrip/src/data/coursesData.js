@@ -130,6 +130,32 @@ export const coursesData = {
       },
     ],
   },
+  bigdata: {
+    title: "Big Data",
+    sections: [
+      {
+        title: "Big Data",
+        topics: [
+          { name: "Big Data Introduction", page: 1 },
+          { name: "The Hadoop ecosystem", page: 2 },
+          { name: "Querying Big Data with Hive", page: 3 },
+          { name: "BigData & Machine Learning", page: 4 },
+        ],
+      },
+      {
+        title: "Advance .NET",
+        topics: [
+          { name: "Windows application programming", page: 1}, 
+          { name: "Database Connectivity Using ADO.NET", page: 2 },
+          { name: "Web Application Programming Using Asp.NET", page: 3 },
+          { name: "MVC3", page: 4 },
+          { name: "Networking", page: 5 },
+          { name: "Remoting", page: 6 },
+          { name: "LINQ", page: 7 },
+        ]
+      }
+    ],
+  },
   angular: {
     title: "Angular JS",
     sections: [

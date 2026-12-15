@@ -261,7 +261,7 @@ export const Navbar = () => {
                         <span className="mx-auto pl-4">Training Courses</span>
                         <IoMdArrowDropdown 
                             className={`text-lg transition-transform duration-300 ${
-                                openMobileDropdown === "courses" || isCoursesActive ? "rotate-180 text-green-500" : ""
+                                openMobileDropdown === "courses" || isCoursesActive ? " text-green-500" : ""
                             }`} 
                         />
                     </button>
@@ -300,7 +300,7 @@ export const Navbar = () => {
                         <span className="mx-auto pl-4">Branches</span>
                         <IoMdArrowDropdown 
                             className={`text-lg transition-transform duration-300 ${
-                                openMobileDropdown === "branches" || isBranchesActive ? "rotate-180 text-green-500" : ""
+                                openMobileDropdown === "branches" || isBranchesActive ? " text-green-500" : ""
                             }`} 
                         />
                     </button>

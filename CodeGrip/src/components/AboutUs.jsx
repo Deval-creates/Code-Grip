@@ -51,10 +51,10 @@ export const AboutUs = () => {
 
                     {/* Social Icons */}
                     <div className="flex items-center gap-5 text-gray-400">
-                        <a href="/" className="hover:text-white transition-colors"><FaFacebookF /></a>
-                        <a href="/" className="hover:text-white transition-colors"><FaTwitter /></a>
-                        <a href="/" className="hover:text-white transition-colors"><FaLinkedinIn /></a>
-                        <a href="/" className="hover:text-white transition-colors"><FaInstagram /></a>
+                        <a href="https://www.facebook.com/people/Codegrip/100063570296628/#" target="_blank" className="hover:text-white transition-colors"><FaFacebookF /></a>
+                        <a href="https://x.com/codegrip1" target="_blank" className="hover:text-white transition-colors"><FaTwitter /></a>
+                        <a href="https://www.linkedin.com/company/codegriplko/home/" target="_blank" className="hover:text-white transition-colors"><FaLinkedinIn /></a>
+                        <a href="https://www.instagram.com/codegrip_2015/" target="_blank" className="hover:text-white transition-colors"><FaInstagram /></a>
                     </div>
                 </div>
 
