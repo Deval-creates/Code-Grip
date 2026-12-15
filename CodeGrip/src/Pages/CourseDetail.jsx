@@ -5,13 +5,13 @@ import { coursesData } from "../data/coursesData";
 import {AboutUs} from "../components/AboutUs"; 
 
 export default function CourseDetail() {
-  // URL se courseId nikal rahe hain (e.g., /course/java => courseId = 'java')
+  
   const { courseId } = useParams();
   
-  // Data array se us course ka data nikal rahe hain
+  
   const course = coursesData[courseId];
 
-  // Agar galat URL dalega toh error dikhega
+  
   if (!course) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center">
@@ -26,7 +26,7 @@ export default function CourseDetail() {
   return (
     <div className="w-full bg-[#f8f9fa] min-h-screen">
       
-      {/* ================= HERO SECTION (Same as IT Services) ================= */}
+      {/* ================= HERO SECTION ================= */}
       <section className="relative w-full h-50 md:h-62.5 flex items-center bg-gray-50 overflow-hidden border-b border-gray-200">
         {/* Background Image with Opacity */}
         <div 
@@ -52,7 +52,7 @@ export default function CourseDetail() {
       </section>
 
       {/* ================= SYLLABUS GRID SECTION ================= */}
-      {/* max-w-5xl lagaya hai taaki screen par bahut jyada fail na jaye */}
+      
       <section className="py-16 px-4 max-w-5xl mx-auto">
         {/* Mobile par 1 column, desktop par 2 columns */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

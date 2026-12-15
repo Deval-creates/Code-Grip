@@ -13,8 +13,8 @@ export const PackageCard = ({
         <div 
             className={`bg-white rounded-2xl p-2 flex flex-col items-center text-center transition-all duration-300 border border-gray-100 ${
                 isActive 
-                ? "shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] scale-105 z-10" // Active card is slightly bigger and has a strong shadow
-                : "shadow-sm hover:shadow-md opacity-80 mt-4 mb-4" // Inactive cards are normal
+                ? "shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] scale-105 z-10" 
+                : "shadow-sm hover:shadow-md opacity-80 mt-4 mb-4" 
             }`}
         >
             {/* Icon */}

@@ -40,7 +40,7 @@ export const Navbar = () => {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
-    // Route change hone par mobile menu band ho jaye
+    
     useEffect(() => {
         setIsOpen(false);
         setOpenMobileDropdown(null);
@@ -55,19 +55,19 @@ export const Navbar = () => {
         setOpenMobileDropdown(null);
     };
 
-    // Active check function
+    
     const isLinkActive = (path) => {
         if (path === "/") return pathname === "/";
         return pathname.startsWith(path);
     };
 
-    // Underline class generator
+    
     const getUnderlineClass = (active) =>
         `absolute bottom-0 left-0 w-full h-[2px] bg-green-500 origin-center transition-transform duration-300 ease-out ${
             active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
         }`;
 
-    // Mobile link class generator
+    
     const getMobileLinkClass = (active) =>
         `font-medium w-full text-center py-1.5 border-b border-gray-50 transition-colors ${
             active ? "text-green-500 font-bold" : "text-gray-600 hover:text-green-500"

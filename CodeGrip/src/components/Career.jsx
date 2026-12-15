@@ -72,10 +72,7 @@ export default function Career() {
                   </p>
                 </div>
 
-                {/* Small arrow below text */}
-                <div className="text-gray-500 text-sm font-bold mb-2">
-                  &gt;
-                </div>
+                
 
                 {/* Big Orange Arrow between columns (Only on desktop) */}
                 {index < careerSteps.length - 1 && (

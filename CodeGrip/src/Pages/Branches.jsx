@@ -1,18 +1,16 @@
-// src/pages/Branches.jsx
+
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { branchesData } from "../data/branchesData";
-import {AboutUs} from "../components/AboutUs"; // Apna path check kar lena
+import {AboutUs} from "../components/AboutUs";
 
 export default function Branches() {
-  // Optional: Agar URL mein /branches/lucknow ya /branches/banglore ho toh param milega
+  
   const { branchId } = useParams();
 
-  // Agar tu chahta hai ki click karne par SIRF wahi city dikhe, toh niche wali line uncomment kar dena:
-  // const displayBranches = branchId ? branchesData.filter(b => b.id === branchId.toLowerCase()) : branchesData;
+  const displayBranches = branchId ? branchesData.filter(b => b.id === branchId.toLowerCase()) : branchesData;
 
-  // Abhi hum dono cities dikha rahe hain jaisa screenshot 3/4 mein hai:
-  const displayBranches = branchesData;
+
 
   return (
     <div className="w-full bg-white min-h-screen">
@@ -56,7 +54,7 @@ export default function Branches() {
         {/* Horizontal Divider Line */}
         <div className="w-full h-px bg-gray-200 mb-8"></div>
 
-        {/* Branches Grid: Mobile par 1 column, Desktop par 2 columns */}
+        {/* Branches Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8">
           {displayBranches.map((branch) => (
             <div key={branch.id} className="text-left">

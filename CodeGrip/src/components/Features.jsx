@@ -82,7 +82,7 @@ export const Features = () => {
                     {featuresData.map((feature) => (
                         <div 
                             key={feature.id} 
-                            // Card styling: White bg, rounded, subtle shadow, hover par upar uthega (translate-y) aur shadow badhegi
+                            
                             className="group bg-white p-8 rounded-2xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] hover:shadow-xl transition-all duration-300 ease-out hover:-translate-y-2 border border-gray-100 flex flex-col items-center text-center cursor-default"
                         >
                             {/* Icon Container with dynamic colors */}

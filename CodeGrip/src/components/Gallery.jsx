@@ -1,7 +1,7 @@
 import { AboutUs } from "./AboutUs";
 
 export default function Gallery() {
-  // Yahan apni 15 gallery images ke path daal dena
+  
   const galleryImages = [
     "/cg-55.png",
     "/cg-55.png",

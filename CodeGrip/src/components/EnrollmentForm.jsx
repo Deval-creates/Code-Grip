@@ -146,7 +146,7 @@ export default function EnrollmentForm() {
               />
             </div>
 
-            {/* Address (Left column only, jaisa screenshot mein hai) */}
+            {/* Address  */}
             <div className="flex flex-col md:col-span-1">
               <label className="text-xs font-medium text-gray-700 mb-1.5">
                 Address <span className="text-red-600">*</span>

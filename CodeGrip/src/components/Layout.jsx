@@ -10,7 +10,7 @@ export default function Layout() {
       <SocialSidebar />
       <Navbar />
       
-      {/* Yahan Home ya ItServices ka content render hoga */}
+      
       <main>
         <Outlet /> 
       </main>

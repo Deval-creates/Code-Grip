@@ -1,7 +1,7 @@
 import { AboutUs } from "./AboutUs";
 
 export default function Faculties() {
-  // Yahan apni company logos ke path daal dena
+  
   const companies = [
     { name: "Accenture", logo: "/cg-55.png" },
     { name: "Capgemini", logo: "/cg-55.png" },
