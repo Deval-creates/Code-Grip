@@ -10,6 +10,10 @@ import Gallery from "./components/Gallery"
 import Career from "./components/Career"
 import Contact from "./components/Contact"
 import EnrollmentForm from "./components/EnrollmentForm"
+import Admission from "./Pages/Admission";
+import StudentLogin from "./Pages/StudentLogin";
+import ApplyOnline from "./Pages/ApplyOnline";
+import About from "./Pages/About";
 export default function App() {
   return (
     <BrowserRouter>
@@ -29,6 +33,10 @@ export default function App() {
           <Route path="/career" element={<Career/>}/>
           <Route path="/contact" element={<Contact/>}/>
           <Route path="/enroll" element={<EnrollmentForm/>}/>
+          <Route path="/admission" element={<Admission/>}/>
+          <Route path="/student-login" element={<StudentLogin/>}/>
+          <Route path="/apply-online" element={<ApplyOnline/>}/>
+          <Route path="/about" element={<About/>}/>
 
           
         </Route>

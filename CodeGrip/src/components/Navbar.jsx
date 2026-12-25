@@ -97,6 +97,15 @@ export const Navbar = () => {
                     Home
                     <span className={getUnderlineClass(isLinkActive("/"))}></span>
                 </Link>
+                <Link 
+                    to="/about" 
+                    className={`relative group transition-colors py-2 ${
+                        isLinkActive("/about") ? "text-green-500" : "hover:text-green-500"
+                    }`}
+                >
+                    About Us
+                    <span className={getUnderlineClass(isLinkActive("/about"))}></span>
+                </Link>
                 
                 <Link 
                     to="/itservices" 
