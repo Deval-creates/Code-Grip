@@ -5,7 +5,7 @@ import { SyllabusCircleTree } from "../components/SyllabusCircleTree";
 import { coursesData } from "../data/coursesData";
 import { AboutUs } from "../components/AboutUs";
 import QuickEnquiry from "../Pages/QuickEnquiry";
-
+import { CourseModules } from "../components/CourseModules";
 const courseBgImages = {
   java: "/Java.jpg",
   dotnet: "/csharp.jpg",
@@ -182,7 +182,7 @@ export default function CourseDetail() {
       </section>
 
       {/* ================= ORANGE HIGHLIGHTS / CTA BAR ================= */}
-      <section className="w-full bg-[#f47b20] text-white">
+      <section className="md:sticky md:top-[65px] w-full bg-[#f47b20] text-white z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/30">
             
@@ -264,10 +264,18 @@ export default function CourseDetail() {
           />
         ))}
       </section>
-
+      <CourseModules sections={course.sections} />
+      
       {/* ================= ABOUT US COMPONENT ================= */}
+      {/* CTA BUTTON SECTION */}
+            <section className="pb-20 flex justify-center">
+              <button onClick={() => setIsEnquiryOpen(true)} className="bg-[#f97316] hover:bg-[#ea580c] text-white font-medium text-sm md:text-base tracking-wider px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                
+                  Apply Now
+                
+              </button>
+            </section>
       <AboutUs />
-
       {/* Quick Enquiry Modal */}
       <QuickEnquiry
         isOpen={isEnquiryOpen}
